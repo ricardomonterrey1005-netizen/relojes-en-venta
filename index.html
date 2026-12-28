@@ -64,10 +64,10 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 <div id="bar" hidden><span id="sel"></span><span id="acc"></span></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="alto"><b id="ti"></b><button id="x">Cerrar</button></div><div id="dc"></div></dialog>
 <dialog id="lu" aria-label="Foto ampliada"><div id="lt" aria-live="polite"></div><button id="lx">Cerrar</button><div id="ve"><img alt="" draggable="false"></div><div id="lb"><button id="la" aria-label="Foto anterior">‹</button><button id="lm" aria-label="Alejar">−</button><button id="lp" aria-label="Ampliar">+</button><button id="ls" aria-label="Foto siguiente">›</button></div></dialog>
-<script src="relojes.js?v=3"></script><script>
+<script src="relojes.js?v=4"></script><script>
 {const $=i=>document.getElementById(i),lim=(v,a,b)=>Math.max(a,Math.min(b,v)),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let tipo="Todos",cur=null,fo=0;const el=new Set(),tipos=["Todos",...new Set(RELOJES.map(r=>r.tipo))];
-const nom=r=>r.marca+" "+r.nombre,img=(r,s)=>`fotos/${r.id}-${s}.webp?v=3`,ok=r=>(r.disp||"Disponible")!=="Vendido";
+const nom=r=>r.marca+" "+r.nombre,img=(r,s)=>`fotos/${r.id}-${s}.webp?v=4`,ok=r=>(r.disp||"Disponible")!=="Vendido";
 /* posición de cada reloj dentro de la foto de la caja, en % */
 const LUGAR={"bulova-skeleton":[12.8,77.5],"tissot-carson":[30.9,76],"tissot-gentleman":[49.7,75],"seiko-5":[71.6,76],"orient-kamasu":[91.2,74.5],"xiaomi-s1":[32.3,30],"fossil-nate":[50,28.3],"timberland":[67.4,26.5],"bulova-quartz":[84.4,26]};
 document.querySelector("#caja .in").insertAdjacentHTML("beforeend",RELOJES.map(r=>{const[x,y]=LUGAR[r.id];return`<button data-v="${r.id}" style="left:${x}%;top:${y}%" aria-label="Ver ${nom(r)}, $${r.precio}"><span>$${r.precio}</span></button>`}).join(""));
